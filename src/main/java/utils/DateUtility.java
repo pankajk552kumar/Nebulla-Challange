@@ -2,6 +2,8 @@ package utils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
@@ -23,4 +25,19 @@ public class DateUtility {
 			return -1;
 		}
 	}
+		
+	/*
+	 * This method is for converting days in Year, Months and Days
+	 */
+	public static void convertIntoYearMonthsAndDays(long days) {
+		LocalDate start = LocalDate.now();
+        LocalDate end = start.plusDays(days);
+
+        Period diff = Period.between(start, end);
+
+        System.out.println("Days converted into: " + diff.getYears() + " years, " +
+                diff.getMonths() + " months, and " + diff.getDays() + " days.");
+	
+}
+	
 }

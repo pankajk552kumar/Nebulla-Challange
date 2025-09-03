@@ -38,7 +38,11 @@ public class PatentStepDef extends BaseTest {
 	@When("I search for a patent with {string}")
 	public void i_search_for_a_patent_with(String keyword) throws InterruptedException {
 		WaitUtility.waitForVisibility(driver, searchBoxLocator, 10);
-		details.searchPatent(keyword);
+	/*used to get the input from Command line argument like:-"patentName" for the search keys or text*/
+		String patentName = System.getProperty("patentName");
+		details.searchPatent(patentName);
+	/*used to get the input from feature file like:-"keyword" for the search keys or text*/
+	    //details.searchPatent(keyword);
 		WaitUtility.waitForVisibility(driver, popupsLocator, 10);
 		details.closePops();
 	}
@@ -82,16 +86,23 @@ public class PatentStepDef extends BaseTest {
 		if (!publicationDate.isEmpty() && !grantDate.isEmpty()) {
 			System.out.println("Difference between Publication and Grant date are:--> "
 					+ DateUtility.calculateDifferenceBetweenDates(publicationDate, grantDate) + " days.");
+			long days = DateUtility.calculateDifferenceBetweenDates(publicationDate, grantDate);
+			DateUtility.convertIntoYearMonthsAndDays(days);
 		}
 
 		if (!publicationDate.isEmpty() && !filingDate.isEmpty()) {
 			System.out.println("Difference between Publication and Filing date are:--> "
 					+ DateUtility.calculateDifferenceBetweenDates(publicationDate, filingDate) + " days.");
+			long days = DateUtility.calculateDifferenceBetweenDates(publicationDate, filingDate);
+			DateUtility.convertIntoYearMonthsAndDays(days);
 		}
 
 		if (!grantDate.isEmpty() && !filingDate.isEmpty()) {
 			System.out.println("Difference between Grant and Filing date are:--> "
 					+ DateUtility.calculateDifferenceBetweenDates(grantDate, filingDate) + " days.");
+			long days = DateUtility.calculateDifferenceBetweenDates(grantDate, filingDate);
+			DateUtility.convertIntoYearMonthsAndDays(days);
 		}
+		
 	}
 }
